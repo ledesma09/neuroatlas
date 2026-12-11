@@ -1,58 +1,82 @@
-# NeuroAtlas 3D — Enciclopedia Neurológica & Visor Interactivo con IA
+# NeuroAtlas 3D — Neurological Encyclopedia & AI Interactive Viewer
 
-Enciclopedia web de enfermedades neurológicas y neurodegenerativas con buscador en tiempo real, exploración anatómica por lóbulos y regiones, explicación estructurada generada con **Google GenAI (Gemini)** y **narración por voz** con control para detenerla en cualquier momento, integrada con un visor 3D embebido de referencia.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Google GenAI](https://img.shields.io/badge/AI-Google%20GenAI%20SDK-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
+[![Sketchfab](https://img.shields.io/badge/3D%20Viewer-Sketchfab%20oEmbed-1CAAD9)](https://sketchfab.com/)
 
-## Características principales
+## Overview
 
-- **Catálogo de 44 enfermedades neurológicas y neurodegenerativas (`backend/app/data/neuro_diseases.json`):** Incluye patologías neurodegenerativas, vasculares, epilépticas, neuro-oncológicas, autoinmunes, infecciosas, metabólicas y neurocutáneas, con lóbulos/estructuras afectadas, fisiopatología e impacto funcional.
-- **Buscador instantáneo y vista enciclopédica (`frontend/src/App.jsx`):** Filtra por nombre, categoría o lóbulo/estructura afectada antes de pasar a la vista ampliada.
-- **Explicación estructurada con IA y control de voz (`backend/app/ai_explainer.py`, `backend/app/schemas.py`, `backend/app/main.py`):** Genera una explicación clara (*Dónde se produce y qué lóbulos se afectan* y *Cómo afecta el funcionamiento*) junto con un guion narrado, reproducible bajo demanda con `Escuchar narración` y cancelable al instante con `Detener voz`.
-- **Visor anatómico 3D (`frontend/src/components/BrainViewer3D.jsx`):** Integra modelos anatómicos de referencia vía oEmbed de Sketchfab junto con la inspección por lóbulos y patología.
+**NeuroAtlas 3D** is an interactive web encyclopedia of neurological and neurodegenerative conditions designed for neuroanatomy exploration and medical education. It combines a searchable 44-condition directory, lobe-level anatomical mapping, structured AI explanations powered by **Google GenAI (Gemini)**, on-demand voice narration with explicit playback controls, and an embedded 3D reference brain viewer.
 
-## Estructura del proyecto
+## Key Features
+
+- **44-Condition Neurological Catalog (`backend/app/data/neuro_diseases.json`):** Covers neurodegenerative, cerebrovascular, epileptic, neuro-oncological, autoimmune/demyelinating, infectious, metabolic, neuromuscular, and neurocutaneous disorders, including affected lobes/structures, pathophysiology, and functional impact.
+- **Instant Search & Encyclopedia View (`frontend/src/App.jsx`):** Filter conditions in real time by disease name, clinical category, or affected brain region before opening the expanded interactive view.
+- **Structured AI Explanations & Voice Narration (`backend/app/ai_explainer.py`, `backend/app/schemas.py`, `backend/app/main.py`):** Uses Gemini with strict Pydantic validation (`DiseaseExplanation`) to generate structured anatomical summaries (*Where it occurs & affected lobes* and *How it affects function*) alongside a natural voice script playable via the Web Speech API (`Escuchar narración` / `Detener voz`).
+- **3D Reference Brain Viewer (`frontend/src/components/BrainViewer3D.jsx`):** Integrates interactive anatomical 3D brain models via Sketchfab oEmbed alongside regional lobe exploration.
+
+## Project Structure
 
 ```text
 neuroatlas_3d/
 ├── backend/
 │   ├── app/
 │   │   ├── data/
-│   │   │   └── neuro_diseases.json
-│   │   ├── ai_explainer.py
-│   │   ├── main.py
-│   │   └── schemas.py
-│   ├── .env.example
-│   └── requirements.txt
+│   │   │   └── neuro_diseases.json   # 44 neurological & neurodegenerative conditions
+│   │   ├── ai_explainer.py           # Gemini structured explanation generator
+│   │   ├── main.py                   # FastAPI REST endpoints (/api/diseases, /explain)
+│   │   └── schemas.py                # Pydantic response schemas
+│   ├── .env.example                  # Environment variable template
+│   └── requirements.txt              # Python dependencies
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   └── BrainViewer3D.jsx
-│   │   ├── App.jsx
+│   │   │   └── BrainViewer3D.jsx     # Sketchfab oEmbed 3D brain viewer
+│   │   ├── App.jsx                   # Searchable encyclopedia, lobe selector, AI & voice UI
 │   │   └── main.jsx
 │   ├── index.html
 │   └── package.json
 ├── .gitignore
 └── README.md
 
+Getting Started
+1. Clone the Repository
+Bash
+git clone [https://github.com/ledesma09/neuroatlas.git](https://github.com/ledesma09/neuroatlas.git)
+cd neuroatlas
+2. Backend Setup (FastAPI)
+Windows (PowerShell):
 
-Ejecución local
-1. Backend (FastAPI)
 PowerShell
 cd backend
 python -m venv ..\.venv
 ..\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-(Opcional) Crea backend/.env a partir de backend/.env.example con tu GEMINI_API_KEY. Luego arranca el servidor:
+macOS / Linux:
+
+Bash
+cd backend
+python3 -m venv ../.venv
+source ../.venv/bin/activate
+python -m pip install -r requirements.txt
+(Optional) Create backend/.env from backend/.env.example and add your Gemini API key:
+
+Fragmento de código
+GEMINI_API_KEY=your_gemini_api_key_here
+Start the FastAPI server:
 
 PowerShell
 python -m uvicorn app.main:app --reload --port 8000
-2. Frontend (React + Vite)
-En otra terminal:
+3. Frontend Setup (React + Vite)
+In a separate terminal:
 
 PowerShell
 cd frontend
 npm install
 npm run dev
-Abre http://localhost:5173.
+Open http://localhost:5173 in your browser.
 
-Nota de uso académico
-Herramienta educativa y de apoyo a la consulta neuroanatómica; no sustituye el juicio clínico ni el diagnóstico médico profesional.
+Educational Disclaimer
+This software is intended solely for educational and neuroanatomical reference purposes and does not constitute medical advice, clinical decision support, or diagnostic guidance.
